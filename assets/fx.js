@@ -16,7 +16,7 @@
     var a = +age.value, jr = a < 14, both = a === 14;
     $('#fx-age-out').textContent = a;
     $('#fx-group').textContent = both ? 'Group A or Group B · coach confirms on day one' : jr ? 'Group B · Junior Competitive' : 'Group A · Performance';
-    $('#fx-hours').textContent = (both ? '3 h 30 min or 6 h 30 min' : jr ? '3 h 30 min' : '6 h 30 min') + ' a day';
+    $('#fx-hours').textContent = (both ? '4 h 15 min or 6 h 30 min' : jr ? '4 h 15 min' : '6 h 30 min') + ' a day';
     $('#fx-price').textContent = both ? 'From EGP 2,100 (Junior) or 3,000 (Performance) a week' : jr ? 'EGP 2,100 (3 days) or 3,500 (5 days) a week' : 'EGP 3,000 (3 days) or 5,000 (5 days) a week';
   }
   if (age) { age.oninput = group; group(); }
@@ -41,7 +41,7 @@
   // day timeline: [start, block, minutes, detail]
   var DAY = {
     'Group A': [['9:45 am', 'Check-in', 15, 'Sleep, soreness, motivation and hydration check.'], ['10:00 am', 'Tennis 1', 90, 'Technical work, the highest quality while fresh.'], ['11:30 am', 'Refuel', 20, 'Fluid, fruit and shade.'], ['11:50 am', 'Fitness', 90, 'Speed, power, strength or prevention, rotating by day.'], ['1:20 pm', 'Lunch', 55, 'Healthy meal provided. No training.'], ['2:15 pm', 'Mental', 30, 'Mental skills, then Q&A with professional players.'], ['2:45 pm', 'Tennis 2', 90, 'Tactics, patterns, live points and match play.'], ['4:15 pm', 'Cool-down', 15, 'Stretch, debrief and tomorrow’s target.']],
-    'Group B': [['9:45 am', 'Check-in', 15, 'Parent sign-in and water bottle filled.'], ['10:00 am', 'Fitness', 90, 'Athletic development: movement skills, coordination, speed mechanics, injury prevention.'], ['11:30 am', 'Tennis', 120, 'Technical theme, tactical game and match play, with water and shade breaks inside the block. Pick-up at 1:30 pm.']],
+    'Group B': [['9:45 am', 'Check-in', 15, 'Parent sign-in and water bottle filled.'], ['10:00 am', 'Fitness', 90, 'Athletic development: movement skills, coordination, speed mechanics, injury prevention.'], ['11:30 am', 'Refuel', 15, 'Water, fruit and shade.'], ['11:45 am', 'Tennis', 120, 'Technical theme, tactical game and match play.'], ['1:45 pm', 'Mental', 15, 'Routines, breathing, focus and pressure, seated in the shade.'], ['2:00 pm', 'Review', 15, 'What improved today and one target for tomorrow. Pick-up at 2:15 pm.']],
   };
   var tabs = $('#fx-tabs');
   if (tabs) picker(tabs, { set textContent(name) {
