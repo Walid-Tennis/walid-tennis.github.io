@@ -30,7 +30,7 @@ No build step, no framework, no dependencies to install. Open `index.html` and i
 1. **Photos.** Nine of the ten photos on the site (`assets/img/*.webp`) are **AI-generated concept images** supplied as visual placeholders — not real camp photos. The courts aerial (`courts-aerial.webp`) is a **real photo** of the venue. Replace the remaining nine with real photos (same filenames, 1600px wide, WebP) before launch; the mapping is in the Photos section below. The 1200×630 `assets/og.png` link preview is still a rendered placeholder card.
 2. **Venue.** Named as Al Rabwa Clubhouse, Sheikh Zayed (from the shared Google Maps pin). Still to confirm with the club: gate instructions to include in the booking message.
 3. **Coach profile.** The home page carries Walid Mazen's record (ranked 9th in Egypt, ITF circuit, 7 years coaching). Add certifications (ITF / USPTA / PTR level) and playing history when confirmed.
-4. **Email address.** Still `info@rabwacamp.com` — change if the camp uses a different one.
+4. **Email address.** Still `tennis.champion.eg@gmail.com` — change if the camp uses a different one.
 5. **Legal page.** Legal entity, commercial registration number, and an **Arabic** version of the privacy notice — required under Egyptian PDPL, not optional.
 6. **Test the form end to end** on a real phone: submit → WhatsApp opens → message contains every field → price is correct.
 
