@@ -122,7 +122,7 @@
       var age = Number(ageInput.value);
       var msg = '';
       if (ageInput.value && group === 'performance' && (age < 14 || age > 25)) msg = 'Performance is for ages 14 to 25.';
-      if (ageInput.value && group === 'junior' && (age < 10 || age > 13)) msg = 'Junior is for ages 10 to 14.';
+      if (ageInput.value && group === 'junior' && (age < 10 || age > 14)) msg = 'Junior is for ages 10 to 14.';
       ageInput.setCustomValidity(msg);
       weeksBoxes[0].setCustomValidity(weeksCount() ? '' : 'Choose at least one week.');
       var phone = latinDigits(phoneInput.value.trim());

@@ -13,11 +13,11 @@
   // age slider
   var age = $('#fx-age');
   function group() {
-    var a = +age.value, jr = a < 14;
+    var a = +age.value, jr = a < 14, both = a === 14;
     $('#fx-age-out').textContent = a;
-    $('#fx-group').textContent = jr ? 'Group B · Junior Competitive' : 'Group A · Performance';
-    $('#fx-hours').textContent = (jr ? '3 h 30 min' : '6 h 30 min') + ' a day';
-    $('#fx-price').textContent = jr ? 'EGP 2,100 (3 days) or 3,500 (5 days) a week' : 'EGP 3,000 (3 days) or 5,000 (5 days) a week';
+    $('#fx-group').textContent = both ? 'Group A or Group B · coach confirms on day one' : jr ? 'Group B · Junior Competitive' : 'Group A · Performance';
+    $('#fx-hours').textContent = (both ? '3 h 30 min or 6 h 30 min' : jr ? '3 h 30 min' : '6 h 30 min') + ' a day';
+    $('#fx-price').textContent = both ? 'From EGP 2,100 (Junior) or 3,000 (Performance) a week' : jr ? 'EGP 2,100 (3 days) or 3,500 (5 days) a week' : 'EGP 3,000 (3 days) or 5,000 (5 days) a week';
   }
   if (age) { age.oninput = group; group(); }
 
