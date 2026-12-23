@@ -37,9 +37,9 @@ No build step, no framework, no dependencies to install. Open `index.html` and i
 ### Done and live
 
 - **WhatsApp / phone:** `+20 110 366 0450` (`201103660450`) in every footer, the sticky bar, and `CAMP_WA` in `assets/app.js`.
-- **Prices (EGP, one week / both weeks):** adults 5 days 5000 / 8999, 3 days 3000 / 5499; juniors (10–13) 5 days 3500 / 6300, 3 days 2100 / 3999.
+- **Prices (EGP, one week / both weeks):** adults 5 days 5000 / 8999, 3 days 3000 / 5499; juniors (10–14) 5 days 3500 / 6300, 3 days 2100 / 3999.
 - **Meals:** healthy meals included for the adult group; juniors bring a snack.
-- **Junior load cap:** every junior's weekly total stays at or below their age (ages 10 and 11–12: 10 h; age 13: 12.5 h per week; 2.0–2.5 h/day). Group A adds a daily 30-min mental-skills session and an experience-exchange Q&A with professional players (14:30–15:00, inside the lunch window).
+- **Junior load cap:** every junior's weekly total stays at or below their age (ages 10 and 11–12: 10 h; 13–14: 12.5 h per week; 2.0–2.5 h/day). Group A adds a daily 30-min mental-skills session and an experience-exchange Q&A with professional players (14:30–15:00, inside the lunch window).
 
 ## Icon
 

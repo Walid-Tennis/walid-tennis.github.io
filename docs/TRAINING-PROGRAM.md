@@ -1,5 +1,5 @@
 # RABWA Tennis Camp — Professional Programme Review
-### Two-week winter intensive · 27–31 Dec 2026 and 3–7 Jan 2027 · 3 courts · Groups A (14–25) and B (ages 10–13)
+### Two-week winter intensive · 27–31 Dec 2026 and 3–7 Jan 2027 · 3 courts · Groups A (14–25) and B (ages 10–14)
 
 Prepared against ITF, USTA and sports-medicine guidance. **Official federation guidance is marked [FED]; coaching best practice is marked [BP]; peer-reviewed literature marked [PEER].**
 
@@ -44,7 +44,7 @@ Prepared against ITF, USTA and sports-medicine guidance. **Official federation g
 4. **Under-18 variant at 4.0 h/day** (2 h tennis AM, 60 min fitness, 1.5 h tennis PM), individually monitored.
 5. Daily wellness check (sleep, soreness, motivation, hydration) able to reduce one player's load without removing them from camp.
 
-### A.3 Group B (ages 10–13) — proposed vs. reference
+### A.3 Group B (ages 10–14) — proposed vs. reference
 
 | Metric | Proposed (single group) | Reference | Assessment |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Prepared against ITF, USTA and sports-medicine guidance. **Official federation g
 |---|---|---|---|---|
 | Age 10 | 1.5 h | 0.5 h | 2.0 h | 10 h |
 | 11–12 | 1.5 h | 0.5 h | 2.0 h | 10 h |
-| Age 13 | 1.75 h | 0.75 h | 2.5 h | 12.5 h |
+| 13–14 | 1.75 h | 0.75 h | 2.5 h | 12.5 h |
 
 All three bands stay inside 16 h/week and inside the "weekly hours ≤ age" rule for every player in the band (10 ≤ 10; 10 ≤ 11; 12.5 ≤ 13), organised tennis never exceeds 8.75 h/week, and injury prevention is scheduled every day inside athletic development.
 

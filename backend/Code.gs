@@ -61,7 +61,7 @@ function check(d) {
   if (!PLANS.hasOwnProperty(d.group) || !PLANS[d.group].hasOwnProperty(d.attendance)) return 'bad plan';
   d.age = Number(d.age);
   var min = d.group === 'performance' ? 14 : 10;
-  var max = d.group === 'performance' ? 25 : 13;
+  var max = d.group === 'performance' ? 25 : 14;
   if (!(d.age % 1 === 0 && d.age >= min && d.age <= max)) return 'bad age';
   if (!Array.isArray(d.weeks) || !d.weeks.length || d.weeks.length > 2 ||
       d.weeks.some(function (w, i) { return WEEKS.indexOf(w) < 0 || d.weeks.indexOf(w) !== i; })) return 'bad weeks';

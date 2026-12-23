@@ -23,10 +23,12 @@
   // Apps Script web app URL (see backend/SETUP.md). Empty = WhatsApp only, nothing is saved.
   var ENDPOINT = '';
   // Read the current backend address; if the file is missing the form falls back to WhatsApp.
-  fetch('assets/backend.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (c) { if (c && typeof c.endpoint === 'string') ENDPOINT = c.endpoint; })
-    .catch(function () {});
+  if (!ENDPOINT && window.fetch) {
+    fetch('assets/backend.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (c) { if (c && typeof c.endpoint === 'string') ENDPOINT = c.endpoint; })
+      .catch(function () {});
+  }
   var CONSENT_VERSION = '2026-12-draft';
 
   /* Rate card: `weekly` = one week, `both` = the total for both weeks.
@@ -120,7 +122,7 @@
       var age = Number(ageInput.value);
       var msg = '';
       if (ageInput.value && group === 'performance' && (age < 14 || age > 25)) msg = 'Performance is for ages 14 to 25.';
-      if (ageInput.value && group === 'junior' && (age < 10 || age >= 14)) msg = 'Junior is for ages 10 to 13.';
+      if (ageInput.value && group === 'junior' && (age < 10 || age > 13)) msg = 'Junior is for ages 10 to 14.';
       ageInput.setCustomValidity(msg);
       weeksBoxes[0].setCustomValidity(weeksCount() ? '' : 'Choose at least one week.');
       var phone = latinDigits(phoneInput.value.trim());
@@ -159,7 +161,7 @@
     function summary(data, total) {
       return [
         'Player: ' + data.player + ' (' + data.age + ')',
-        'Group: ' + (data.group === 'performance' ? 'Performance (14–25)' : 'Junior Competitive (ages 10–13)'),
+        'Group: ' + (data.group === 'performance' ? 'Performance (14–25)' : 'Junior Competitive (ages 10–14)'),
         'Attendance: ' + data.attendance,
         'Weeks: ' + data.weeks.join(' + '),
         'Estimated total: EGP ' + total.toLocaleString('en-US')
