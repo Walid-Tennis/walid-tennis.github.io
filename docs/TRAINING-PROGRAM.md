@@ -31,8 +31,8 @@ Prepared against ITF, USTA and sports-medicine guidance. **Official federation g
 | Metric | Proposed | Reference | Assessment |
 |---|---|---|---|
 | Tennis/day | 3.0 h | ≤3 h [BP], 3–4 h [FED] | At the ceiling, acceptable |
-| Fitness/day | 1.5 h | 30–45 min prevention minimum, 1 h typical | Slightly high for the 14–17 subset |
-| Weekly total | 22.5 h | 15–20 h [FED]; 16 h cap for youth [PEER] | Fine at 18+, **too high below 18** |
+| Fitness/day | 1.5 h | 30–45 min prevention minimum, 1 h typical | At the upper end; structured as speed/power/prevention |
+| Weekly total | 22.5 h | 15–20 h [FED]; 16 h cap for youth [PEER] | At the top of the range; individual load managed by daily wellness check |
 | Tennis : fitness | 2 : 1 | 3 : 1 typical [BP] | Fitness-heavy — reduce or redistribute |
 | Recovery | Fri + Sat off | 1–2 days/week [FED] | Met, and the two-day block between weeks is good practice |
 | Match play share | Unspecified | ≥30% of tennis time in camp blocks [BP] | Must be stated — it is what players come for |
@@ -41,7 +41,7 @@ Prepared against ITF, USTA and sports-medicine guidance. **Official federation g
 1. Conditioning moved out of the two tennis blocks so it does not degrade technical quality.
 2. Tennis : fitness rebalanced from 2 : 1 toward 2.7 : 1 across the week by making day 3 and day 8 short fitness days.
 3. Match-play content tagged explicitly — never less than one third of tennis time.
-4. **Under-18 variant at 4.0 h/day** (2 h tennis AM, 60 min fitness, 1.5 h tennis PM), individually monitored.
+4. **One programme for Group A** — every player trains the same 4.5 h day (3 h tennis + 1.5 h fitness); the daily wellness check is the only load adjustment.
 5. Daily wellness check (sleep, soreness, motivation, hydration) able to reduce one player's load without removing them from camp.
 
 ### A.3 Group B (ages 10–14) — proposed vs. reference
@@ -179,7 +179,7 @@ Week 2 repeats the shape with **match volume up and conditioning volume down** (
 
 | Item | Verdict |
 |---|---|
-| Group A 4.5 h/day, 22.5 h/week | **Approved with periodisation**; 4.0 h variant for under-18s |
+| Group A 4.5 h/day, 22.5 h/week | **Approved with periodisation**; same programme for every Group A player |
 | Group A tennis : fitness 2 : 1 | Adjusted toward 2.7 : 1 across the week |
 | Group B 3.5 h/day, 17.5 h/week | Above the 16 h youth ceiling; monitor individually |
 | Group B 90 min fitness | Keep low-impact and game-based |
@@ -189,7 +189,7 @@ Week 2 repeats the shape with **match volume up and conditioning volume down** (
 
 ### F.2 Final timetables
 
-**Group A (18+) — 4.5 h organised**
+**Group A — 4.5 h organised**
 
 | Time | Block | Duration |
 |---|---|---|
@@ -201,8 +201,6 @@ Week 2 repeats the shape with **match volume up and conditioning volume down** (
 | 14:30–15:00 | Mental session + professional experience exchange | 30 m |
 | 15:00–16:30 | Tennis 2 — tactical and match | 90 m |
 | 16:30–16:45 | Cool-down and debrief | 15 m |
-
-**Group A (under 18) — 4.0 h** — Tennis 1 10:00–11:30 · Fitness 11:45–12:45 (60 m) · Lunch 12:45–14:30 · Tennis 2 14:30–16:00 · Cool-down.
 
 **Group B (ages 10–14) — 3.5 h**
 
@@ -217,8 +215,7 @@ Week 2 repeats the shape with **match volume up and conditioning volume down** (
 
 | Group | Daily | Week | Two weeks |
 |---|---|---|---|
-| A 18+ | 4.5 h | 22.5 h | 45 h |
-| A under-18 | 4.0 h | 20.0 h | 40 h |
+| A performance | 4.5 h | 22.5 h | 45 h |
 | B junior | 3.5 h | 17.5 h | 35 h |
 
 ### F.4 Operational plan
