@@ -37,7 +37,7 @@ No build step, no framework, no dependencies to install. Open `index.html` and i
 ### Done and live
 
 - **WhatsApp / phone:** `+20 110 366 0450` (`201103660450`) in every footer, the sticky bar, and `CAMP_WA` in `assets/app.js`.
-- **Prices (EGP, one week / both weeks):** Performance 5 days 5000 / 8999, 3 days 3000 / 5499; juniors (10–14) 5 days 3500 / 6300, 3 days 2100 / 3999.
+- **Prices (EGP, one week / both weeks):** Performance 5 days 4500 / 8700, 3 days 2850 / 5299; juniors (10–14) 5 days 3500 / 6300, 3 days 2100 / 3999.
 - **Meals:** healthy meals included for the Performance group; juniors bring a snack.
 - **Junior load:** juniors train 3 h 30 min a day (1.5 h fitness, 2 h tennis; 17.5 h per week) inside a 4 h 15 min day (refuel, mental skills, review). Group A adds a daily 30-min mental-skills session and an experience-exchange Q&A with professional players (14:30–15:00, inside the lunch window).
 

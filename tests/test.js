@@ -65,7 +65,7 @@ const link = p => decodeURIComponent(p.q('a.wa-link').href);
     { consentData: false }, { website: 'spam' }, { player: 'x'.repeat(81) }]) {
     assert.strictEqual(post({ ...good, ...bad }).ok, false, JSON.stringify(bad));
   }
-  assert.strictEqual(post(good).total, 5000);
+  assert.strictEqual(post(good).total, 4500);
 
   // Browser and server must agree on prices.
   const js = read('assets/app.js');

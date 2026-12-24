@@ -1,7 +1,7 @@
 // RABWA registrations: Google Apps Script bound to a private Google Sheet. See SETUP.md.
 var SHEET = 'Registrations';
 var PLANS = { // [one week, both weeks]
-  performance: { 'Performance — 5 days a week': [5000, 8999], 'Performance — 3 days a week': [3000, 5499] },
+  performance: { 'Performance — 5 days a week': [4500, 8700], 'Performance — 3 days a week': [2850, 5299] },
   junior: { 'Junior — 3 days a week': [2100, 3999], 'Junior — 5 days a week': [3500, 6300] }
 };
 var WEEKS = ['Week 1 (27–31 Dec 2026)', 'Week 2 (3–7 Jan 2027)'];

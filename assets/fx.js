@@ -17,7 +17,7 @@
     $('#fx-age-out').textContent = a;
     $('#fx-group').textContent = both ? 'Group A or Group B · coach confirms on day one' : jr ? 'Group B · Junior Competitive' : 'Group A · Performance';
     $('#fx-hours').textContent = (both ? '4 h 15 min or 6 h 30 min' : jr ? '4 h 15 min' : '6 h 30 min') + ' a day';
-    $('#fx-price').textContent = both ? 'From EGP 2,100 (Junior) or 3,000 (Performance) a week' : jr ? 'EGP 2,100 (3 days) or 3,500 (5 days) a week' : 'EGP 3,000 (3 days) or 5,000 (5 days) a week';
+    $('#fx-price').textContent = both ? 'From EGP 2,100 (Junior) or 2,850 (Performance) a week' : jr ? 'EGP 2,100 (3 days) or 3,500 (5 days) a week' : 'EGP 2,850 (3 days) or 4,500 (5 days) a week';
   }
   if (age) { age.oninput = group; group(); }
 

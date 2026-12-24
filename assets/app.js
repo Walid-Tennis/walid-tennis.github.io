@@ -35,8 +35,8 @@
      Keep pricing.html, index.html, faq.html, register.html and backend/Code.gs in step. */
   var PLANS = {
     performance: [
-      { value: 'Performance — 5 days a week', weekly: 5000, both: 8999 },
-      { value: 'Performance — 3 days a week', weekly: 3000, both: 5499 }
+      { value: 'Performance — 5 days a week', weekly: 4500, both: 8700 },
+      { value: 'Performance — 3 days a week', weekly: 2850, both: 5299 }
     ],
     junior: [
       { value: 'Junior — 3 days a week', weekly: 2100, both: 3999 },
