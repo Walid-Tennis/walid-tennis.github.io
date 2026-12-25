@@ -9,9 +9,9 @@ var HEADERS = ['ref', 'submissionId', 'received', 'player', 'age', 'level', 'exp
   'weeks', 'total', 'parent', 'phone', 'email', 'medical', 'emergency', 'payment',
   'consentWaiver', 'consentData', 'consentMedia', 'consentVersion'];
 // field: [max length, required]
-var TEXT = { submissionId: [40, 1], player: [80, 1], level: [60, 1], experience: [20, 0], group: [20, 1],
-  attendance: [60, 1], parent: [80, 1], phone: [20, 1], email: [120, 0], medical: [1000, 0],
-  emergency: [120, 1], payment: [40, 1], consentVersion: [30, 1] };
+var TEXT = { submissionId: [40, 1], player: [80, 1], level: [60, 0], experience: [20, 0], group: [20, 1],
+  attendance: [60, 1], parent: [80, 0], phone: [20, 1], email: [120, 0], medical: [1000, 0],
+  emergency: [120, 0], payment: [40, 0], consentVersion: [30, 1] };
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -59,10 +59,14 @@ function check(d) {
     d[k] = v.trim();
   }
   if (!PLANS.hasOwnProperty(d.group) || !PLANS[d.group].hasOwnProperty(d.attendance)) return 'bad plan';
-  d.age = Number(d.age);
-  var min = d.group === 'performance' ? 14 : 10;
-  var max = d.group === 'performance' ? 25 : 14;
-  if (!(d.age % 1 === 0 && d.age >= min && d.age <= max)) return 'bad age';
+  if (d.age === '' || d.age === null || d.age === undefined) {
+    d.age = '';
+  } else {
+    d.age = Number(d.age);
+    var min = d.group === 'performance' ? 14 : 10;
+    var max = d.group === 'performance' ? 25 : 14;
+    if (!(d.age % 1 === 0 && d.age >= min && d.age <= max)) return 'bad age';
+  }
   if (!Array.isArray(d.weeks) || !d.weeks.length || d.weeks.length > 2 ||
       d.weeks.some(function (w, i) { return WEEKS.indexOf(w) < 0 || d.weeks.indexOf(w) !== i; })) return 'bad weeks';
   if (!/^\+?[0-9 ()-]{8,20}$/.test(d.phone)) return 'bad phone';

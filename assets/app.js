@@ -30,6 +30,7 @@
       .catch(function () {});
   }
   var CONSENT_VERSION = '2026-12-draft';
+  var WEEKS = ['Week 1 (27–31 Dec 2026)', 'Week 2 (3–7 Jan 2027)'];
 
   /* Rate card: `weekly` = one week, `both` = the total for both weeks.
      Keep pricing.html, index.html, faq.html, register.html and backend/Code.gs in step. */
@@ -43,74 +44,81 @@
       { value: 'Junior — 5 days a week', weekly: 3500, both: 6300 }
     ]
   };
+  var OPTIONS = [
+    { key: '3', days: '3 days', span: 'one week', att: '3 days a week', weeks: 1 },
+    { key: '5', days: '5 days', span: 'one week', att: '5 days a week', weeks: 1 },
+    { key: '6', days: '6 days', span: 'two weeks', att: '3 days a week', weeks: 2 },
+    { key: '10', days: '10 days', span: 'two weeks', att: '5 days a week', weeks: 2 }
+  ];
 
   var form = document.getElementById('reg-form');
   if (form) {
     var priceOut = document.getElementById('price-out');
-    var attendance = document.getElementById('attendance');
-    var weeksBoxes = form.querySelectorAll('input[name="weeks"]');
-
-    function currentGroup() {
-      var g = form.querySelector('input[name="group"]:checked');
-      if (!g) return null;
-      return g.value.indexOf('Performance') === 0 ? 'performance' : 'junior';
-    }
-
-    function planFor(value, group) {
-      var list = PLANS[group] || [];
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].value === value) return list[i];
-      }
-      return null;
-    }
-
-    function weeksCount() {
-      var n = 0;
-      weeksBoxes.forEach(function (b) { if (b.checked) n += 1; });
-      return n;
-    }
-
-    function rebuildPlans() {
-      if (!attendance) return;
-      var group = currentGroup();
-      attendance.innerHTML = '';
-      var blank = document.createElement('option');
-      blank.value = '';
-      blank.textContent = group ? 'Select attendance…' : 'Choose a group first';
-      attendance.appendChild(blank);
-      (PLANS[group] || []).forEach(function (p) {
-        var o = document.createElement('option');
-        o.value = p.value;
-        o.textContent = p.value.split('— ')[1] + ' — EGP ' + p.weekly.toLocaleString('en-US') + ' per week · both weeks EGP ' + twoWeekTotal(p).toLocaleString('en-US');
-        attendance.appendChild(o);
-      });
-      if (attendance.options.length > 1) attendance.selectedIndex = 1;
-      recalc();
-    }
-
-    function twoWeekTotal(p) {
-      return p.both;
-    }
-
-    function recalc() {
-      var plan = planFor(attendance ? attendance.value : '', currentGroup());
-      var w = weeksCount();
-      if (!plan || !w) {
-        if (priceOut) priceOut.textContent = 'Select a group, attendance and at least one week';
-        return null;
-      }
-      var total = w === 2 ? plan.both : plan.weekly;
-      if (priceOut) {
-        priceOut.textContent = 'EGP ' + total.toLocaleString('en-US') + (w === 2 ? ' for both weeks' : ' for one week');
-      }
-      return { total: total };
-    }
-
-    var ageInput = document.getElementById('age');
+    var planWrap = document.getElementById('plan-wrap');
+    var planList = document.getElementById('plan-list');
     var phoneInput = document.getElementById('phone');
     var done = document.getElementById('reg-done');
     var button = form.querySelector('button[type="submit"]');
     var submission = { id: '', key: '' };
+
+    function currentGroup() {
+      var g = form.querySelector('input[name="group"]:checked');
+      if (!g) return null;
+      return g.value === 'Performance' ? 'performance' : 'junior';
+    }
+
+    function optionByKey(k) {
+      for (var i = 0; i < OPTIONS.length; i++) if (OPTIONS[i].key === k) return OPTIONS[i];
+      return null;
+    }
+
+    function planFor(group, att) {
+      var list = PLANS[group] || [], suffix = '— ' + att;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].value.slice(-suffix.length) === suffix) return list[i];
+      }
+      return null;
+    }
+
+    function priceFor(group, opt) {
+      var p = planFor(group, opt.att);
+      if (!p) return 0;
+      return opt.weeks === 2 ? p.both : p.weekly;
+    }
+
+    function selectedPlan() {
+      var r = form.querySelector('input[name="plan"]:checked');
+      return r ? optionByKey(r.value) : null;
+    }
+
+    function buildPlans() {
+      var group = currentGroup();
+      planList.innerHTML = '';
+      if (!group) { planWrap.hidden = true; recalc(); return; }
+      OPTIONS.forEach(function (o) {
+        var label = document.createElement('label');
+        label.className = 'opt';
+        label.setAttribute('for', 'plan-' + o.key);
+        var input = document.createElement('input');
+        input.type = 'radio'; input.name = 'plan'; input.id = 'plan-' + o.key;
+        input.value = o.key; input.required = true;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(
+          o.days + ' · ' + o.span + ' — EGP ' + priceFor(group, o).toLocaleString('en-US')));
+        planList.appendChild(label);
+      });
+      planWrap.hidden = false;
+      recalc();
+    }
+
+    function recalc() {
+      var group = currentGroup(), opt = selectedPlan();
+      if (!group) { if (priceOut) priceOut.textContent = 'Pick a group and a plan'; return null; }
+      if (!opt) { if (priceOut) priceOut.textContent = 'Pick a plan'; return null; }
+      var total = priceFor(group, opt);
+      if (priceOut) priceOut.textContent = 'EGP ' + total.toLocaleString('en-US') + ' · ' + opt.days + ', ' + opt.span;
+      return { total: total, opt: opt };
+    }
 
     // Arabic-Indic digits are common on Egyptian phone keyboards.
     function latinDigits(v) {
@@ -118,38 +126,32 @@
     }
 
     function validate() {
-      var group = currentGroup();
-      var age = Number(ageInput.value);
-      var msg = '';
-      if (ageInput.value && group === 'performance' && (age < 14 || age > 25)) msg = 'Performance is for ages 14 to 25.';
-      if (ageInput.value && group === 'junior' && (age < 10 || age > 14)) msg = 'Junior is for ages 10 to 14.';
-      ageInput.setCustomValidity(msg);
-      weeksBoxes[0].setCustomValidity(weeksCount() ? '' : 'Choose at least one week.');
       var phone = latinDigits(phoneInput.value.trim());
       phoneInput.setCustomValidity(!phone || /^\+?[0-9 ()-]{8,20}$/.test(phone) ? '' : 'Enter a valid phone number.');
     }
 
     function update(e) {
-      if (e.target.name === 'group' && e.type === 'change') rebuildPlans();
+      if (e.target.name === 'group') buildPlans();
       else recalc();
       validate();
       if (done) done.hidden = true;
     }
     form.addEventListener('change', update);
     form.addEventListener('input', update);
-    rebuildPlans();
+    buildPlans();
 
     function collect() {
       var d = new FormData(form);
       var get = function (k) { return (d.get(k) || '').toString().trim(); };
+      var group = currentGroup(), opt = selectedPlan();
+      var player = get('player'), phone = latinDigits(get('phone'));
       return {
-        player: get('player'), age: get('age'), level: get('level'), experience: get('experience'),
-        group: currentGroup(), attendance: get('attendance'), weeks: d.getAll('weeks'),
-        parent: get('parent'), phone: latinDigits(get('phone')), email: get('email'),
-        medical: get('medical'), emergency: get('emergency'), payment: get('payment'),
-        consentWaiver: form.querySelector('#consent-waiver').checked,
-        consentData: form.querySelector('#consent-data').checked,
-        consentMedia: form.querySelector('#consent-media').checked,
+        player: player, phone: phone, group: group,
+        attendance: (group === 'performance' ? 'Performance — ' : 'Junior — ') + (opt ? opt.att : ''),
+        weeks: opt ? WEEKS.slice(0, opt.weeks) : [],
+        age: '', level: '', experience: '', parent: player, email: '', medical: '',
+        emergency: phone, payment: '',
+        consentWaiver: true, consentData: true, consentMedia: false,
         consentVersion: CONSENT_VERSION, website: get('website')
       };
     }
@@ -158,30 +160,20 @@
       return 'https://wa.me/' + CAMP_WA + '?text=' + encodeURIComponent(lines.join('\n'));
     }
 
-    function summary(data, total) {
+    function summary(data, total, opt) {
       return [
-        'Player: ' + data.player + ' (' + data.age + ')',
-        'Group: ' + (data.group === 'performance' ? 'Performance (14–25)' : 'Junior Competitive (ages 10–14)'),
-        'Attendance: ' + data.attendance,
-        'Weeks: ' + data.weeks.join(' + '),
-        'Estimated total: EGP ' + total.toLocaleString('en-US')
+        'Player: ' + data.player,
+        'Group: ' + (data.group === 'performance' ? 'Performance (14–25)' : 'Junior (10–14)'),
+        'Plan: ' + (opt ? opt.days + ' · ' + opt.span : data.attendance),
+        'Total: EGP ' + total.toLocaleString('en-US')
       ];
     }
 
     // Used when there is no backend, or saving failed: the message is then the only record.
-    function fullMessage(data, total) {
-      return ['RABWA TENNIS CAMP — registration', ''].concat(summary(data, total), [
-        'Level: ' + data.level,
-        'Years playing: ' + (data.experience || 'not given'),
-        'Parent / guardian: ' + data.parent,
+    function fullMessage(data, total, opt) {
+      return ['RABWA TENNIS CAMP — registration', ''].concat(summary(data, total, opt), [
         'Phone: ' + data.phone,
-        'Email: ' + data.email,
-        'Medical notes: ' + (data.medical || 'none declared'),
-        'Emergency contact: ' + data.emergency,
-        'Payment method: ' + data.payment,
-        'Waiver accepted: yes',
-        'Data consent: yes',
-        'Photo consent: ' + (data.consentMedia ? 'yes' : 'no'),
+        'Waiver accepted: yes', 'Data consent: yes', 'Photo consent: no',
         'Consent version: ' + data.consentVersion,
         'Sent: ' + new Date().toISOString()
       ]);
@@ -208,7 +200,7 @@
       var data = collect();
 
       if (!ENDPOINT) {
-        var url = waUrl(fullMessage(data, calc.total));
+        var url = waUrl(fullMessage(data, calc.total, calc.opt));
         showResult('Send the WhatsApp message to finish. If WhatsApp did not open, use the link.', url);
         window.open(url, '_blank', 'noopener');
         return;
@@ -224,22 +216,21 @@
       var abort = new AbortController();
       var timer = setTimeout(function () { abort.abort(); }, 20000);
 
-      // A string body is sent as text/plain, which avoids a CORS preflight that Apps Script cannot answer.
       fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: abort.signal })
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.error);
           showResult('Registration saved. Reference ' + res.ref + '. Now tell us on WhatsApp.',
-            waUrl(['RABWA TENNIS CAMP — registration ' + res.ref, ''].concat(summary(data, res.total))));
+            waUrl(['RABWA TENNIS CAMP — registration ' + res.ref, ''].concat(summary(data, res.total, calc.opt))));
         })
         .catch(function () {
           showResult('We could not confirm that your registration was saved. Send it on WhatsApp instead.',
-            waUrl(fullMessage(data, calc.total)));
+            waUrl(fullMessage(data, calc.total, calc.opt)));
         })
         .then(function () {
           clearTimeout(timer);
           button.disabled = false;
-          button.textContent = 'Send on WhatsApp →';
+          button.textContent = 'Register →';
         });
     });
   }

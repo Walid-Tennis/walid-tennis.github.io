@@ -57,7 +57,7 @@
   <div class="wrap">
     <p class="eyebrow">Register</p>
     <h1 class="h2" style="font-size:clamp(2.2rem,6vw,4rem);margin-top:14px;max-width:22ch">Hold a place<br>in two minutes</h1>
-    <p class="lede" style="margin-top:18px">Fill this in and it is sent straight to the camp, then opens WhatsApp with everything pre-written — you just press send. We reply with confirmation and payment details. Cancel by the end of day one for a full refund, no questions asked.</p>
+    <p class="lede" style="margin-top:18px">Your name, your number, the group and the days — that is all we need. Pick your plan and press Register: your place goes straight to the camp and WhatsApp opens with the message ready to send.</p>
   </div>
 </section>
 
@@ -70,138 +70,43 @@
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
       <fieldset>
-        <legend>Player</legend>
-        <div class="two-up">
-          <div class="field">
-            <label for="player">Player full name *</label>
-            <input id="player" name="player" type="text" autocomplete="name" required placeholder="Full name as on ID">
-          </div>
-          <div class="field">
-            <label for="age">Age *</label>
-            <input id="age" name="age" type="number" min="10" max="25" required placeholder="e.g. 13">
-          </div>
+        <legend>Your details</legend>
+        <div class="field">
+          <label for="player">Player name *</label>
+          <input id="player" name="player" type="text" autocomplete="name" required placeholder="Full name">
         </div>
-        <div class="two-up" style="margin-top:18px">
-          <div class="field">
-            <label for="level">Current level *</label>
-            <select id="level" name="level" required>
-              <option value="">Select…</option>
-              <option>Beginner — recreational</option>
-              <option>Intermediate — club player</option>
-              <option>Advanced — tournament player</option>
-              <option>National ranking</option>
-              <option>ITF / professional</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="experience">Years playing</label>
-            <input id="experience" name="experience" type="text" inputmode="numeric" placeholder="e.g. 4">
-          </div>
+        <div class="field" style="margin-top:18px">
+          <label for="phone">WhatsApp number *</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 010 1234 5678">
         </div>
       </fieldset>
 
       <fieldset>
         <legend>Group</legend>
         <div class="field">
-          <label class="opt" for="g1"><input type="radio" id="g1" name="group" value="Performance (14–25)" required> Performance — ages 14–25, advanced / competitive</label>
-          <label class="opt" for="g2"><input type="radio" id="g2" name="group" value="Junior Competitive (ages 10–14)"> Junior Competitive — ages 10–14 (at 14 you can choose either group)</label>
+          <label class="opt" for="g2"><input type="radio" id="g2" name="group" value="Junior"> Junior — ages 10–14</label>
+          <label class="opt" for="g1"><input type="radio" id="g1" name="group" value="Performance"> Performance — ages 14–25</label>
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>Weeks</legend>
-        <div class="field">
-          <label class="opt" for="w1"><input type="checkbox" id="w1" name="weeks" value="Week 1 (27–31 Dec 2026)"> Week 1 — 27–31 December 2026</label>
-          <label class="opt" for="w2"><input type="checkbox" id="w2" name="weeks" value="Week 2 (3–7 Jan 2027)"> Week 2 — 3–7 January 2027</label>
-        </div>
-        <p class="hint" style="margin:10px 0 0">Select both for the full 10-day camp (full-camp fee applies).</p>
-      </fieldset>
-
-      <fieldset>
-        <legend>Attendance &amp; rate</legend>
-        <div class="field">
-          <label for="attendance">Days per week *</label>
-          <select id="attendance" name="attendance" required>
-            <option value="">Choose a group first</option>
-          </select>
-          <p class="hint" style="margin:8px 0 0">No daily rates. Booking both weeks costs less than two single weeks.</p>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Parent / guardian contact</legend>
-        <div class="two-up">
-          <div class="field">
-            <label for="parent">Full name *</label>
-            <input id="parent" name="parent" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="phone">Phone / WhatsApp *</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. +20 10 1234 5678">
-          </div>
-        </div>
-        <div class="field" style="margin-top:18px">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-        </div>
-        <p class="hint" style="margin:10px 0 0">Players 18 or over may put their own details here.</p>
-      </fieldset>
-
-      <fieldset>
-        <legend>Safety</legend>
-        <div class="field">
-          <label for="medical">Medical conditions, allergies or medication</label>
-          <textarea id="medical" name="medical" rows="3" placeholder="Asthma, allergy, previous injury, medication… write 'none' if nothing applies"></textarea>
-        </div>
-        <div class="field" style="margin-top:18px">
-          <label for="emergency">Emergency contact (name and number) *</label>
-          <input id="emergency" name="emergency" type="text" required placeholder="Name — +20 …">
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Payment preference</legend>
-        <div class="field">
-          <label for="payment">How would you like to pay? *</label>
-          <select id="payment" name="payment" required>
-            <option value="">Select…</option>
-            <option>InstaPay</option>
-            <option>Bank transfer</option>
-            <option>Cash</option>
-          </select>
-        </div>
-        <p class="hint" style="margin:10px 0 0">Payment details are sent by WhatsApp after we confirm the place. Nothing is charged on this page.</p>
-      </fieldset>
-
-      <fieldset>
-        <legend>Consent</legend>
-        <div class="check">
-          <input type="checkbox" id="consent-waiver" name="consent-waiver" required>
-          <label for="consent-waiver">I have read and accept the camp terms and the participation waiver. I confirm the player is medically fit to take part and that the medical information above is accurate. <span class="mono">*</span></label>
-        </div>
-        <div class="check" style="margin-top:12px">
-          <input type="checkbox" id="consent-data" name="consent-data" required>
-          <label for="consent-data">I consent to the camp storing these details for the purposes of running the camp and contacting me about it. <span class="mono">*</span></label>
-        </div>
-        <div class="check" style="margin-top:12px">
-          <input type="checkbox" id="consent-media" name="consent-media">
-          <label for="consent-media">Optional — I allow photos and video of the player to be used on the camp's website and social media. I can withdraw this at any time by message.</label>
-        </div>
+      <fieldset id="plan-wrap" hidden>
+        <legend>Choose the days *</legend>
+        <div class="field" id="plan-list"></div>
       </fieldset>
 
       <div class="card" style="border:2px solid var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
         <div>
-          <p class="mono muted" style="margin:0">Estimated total</p>
-          <p style="font-family:var(--display);font-size:1.5rem;margin:4px 0 0" id="price-out">Select a group and at least one week</p>
+          <p class="mono muted" style="margin:0">Total</p>
+          <p style="font-family:var(--display);font-size:1.5rem;margin:4px 0 0" id="price-out">Pick a group and a plan</p>
         </div>
-        <button class="btn ball" type="submit" style="min-height:56px">Send on WhatsApp →</button>
+        <button class="btn ball" type="submit" style="min-height:56px">Register →</button>
       </div>
 
       <div id="reg-done" class="note" role="status" hidden>
         <strong class="reg-status"></strong> <a class="wa-link" href="https://wa.me/message/QV352DPYZVG5O1" target="_blank" rel="noopener">Open WhatsApp</a>
       </div>
 
-      <p class="small muted">No payment is taken on this website. Your details are stored in the camp's private registration list, seen only by the camp director and coach, and used only to run the camp.</p>
+      <p class="small muted">By sending this form you accept the <a href="legal.html">terms and privacy notice</a>. No payment is taken here — we confirm your place and send payment details on WhatsApp.</p>
     </form>
 
     <aside>
