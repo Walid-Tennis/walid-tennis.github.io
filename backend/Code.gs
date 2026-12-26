@@ -1,8 +1,9 @@
 // RABWA registrations: Google Apps Script bound to a private Google Sheet. See SETUP.md.
 var SHEET = 'Registrations';
-var PLANS = { // [one week, both weeks]
-  performance: { 'Performance — 5 days a week': [4500, 8700], 'Performance — 3 days a week': [2850, 5299] },
-  junior: { 'Junior — 3 days a week': [2100, 3999], 'Junior — 5 days a week': [3500, 6300] }
+var PLANS = {
+  morning: { 'Morning — 1 day': 700, 'Morning — 3 days': 2100, 'Morning — 5 days': 3150, 'Morning — 10 days': 6300 },
+  evening: { 'Evening — 1 day': 400, 'Evening — 3 days': 1200, 'Evening — 5 days': 1750, 'Evening — 10 days': 3500 },
+  full: { 'Full day — 1 day': 950, 'Full day — 3 days': 2850, 'Full day — 5 days': 4400, 'Full day — 10 days': 8800 }
 };
 var WEEKS = ['Week 1 (27–31 Dec 2026)', 'Week 2 (3–7 Jan 2027)'];
 var HEADERS = ['ref', 'submissionId', 'received', 'player', 'age', 'level', 'experience', 'group', 'attendance',
@@ -34,7 +35,7 @@ function doPost(e) {
       return reply({ ok: false, error: 'busy' });
     }
 
-    var total = PLANS[d.group][d.attendance][d.weeks.length - 1];
+    var total = PLANS[d.group][d.attendance];
     var ref = 'RB-' + Utilities.getUuid().slice(0, 8).toUpperCase();
     var row = { ref: ref, received: new Date().toISOString(), total: total, weeks: d.weeks.join(' + ') };
     sheet.appendRow(HEADERS.map(function (h) {
@@ -63,9 +64,7 @@ function check(d) {
     d.age = '';
   } else {
     d.age = Number(d.age);
-    var min = d.group === 'performance' ? 14 : 10;
-    var max = d.group === 'performance' ? 25 : 14;
-    if (!(d.age % 1 === 0 && d.age >= min && d.age <= max)) return 'bad age';
+    if (!(d.age % 1 === 0 && d.age >= 4 && d.age <= 99)) return 'bad age';
   }
   if (!Array.isArray(d.weeks) || !d.weeks.length || d.weeks.length > 2 ||
       d.weeks.some(function (w, i) { return WEEKS.indexOf(w) < 0 || d.weeks.indexOf(w) !== i; })) return 'bad weeks';

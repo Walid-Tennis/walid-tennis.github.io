@@ -321,6 +321,8 @@ section.band-dark::before{margin-bottom:clamp(30px,5vw,66px)}
 .fx button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #fx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #fx-tabs button{border-radius:999px;padding:8px 18px;min-height:44px}
+#fx-periods{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#fx-periods button{border-radius:999px;padding:8px 18px;min-height:44px}
 #fx-line{display:flex;gap:4px}
 #fx-line button{flex-basis:0;min-width:74px;padding:10px 4px;border-radius:10px;font-size:.85rem}
 #fx-line small{display:block;opacity:.7}
@@ -362,6 +364,8 @@ section.band-dark::before{margin-bottom:clamp(30px,5vw,66px)}
 .plan-card ul{margin:0 0 16px}
 .plan-card .btn{margin-top:auto;justify-content:center}
 .pay-col .card + .card{margin-top:0}
+.pay-grid.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.pay-grid.three{grid-template-columns:1fr}}
 @media(max-width:760px){.pay-grid{grid-template-columns:1fr}}
 
 .band-dark td.time,table td.time{color:var(--ink-3)}

@@ -32,25 +32,37 @@
   var CONSENT_VERSION = '2026-12-draft';
   var WEEKS = ['Week 1 (27–31 Dec 2026)', 'Week 2 (3–7 Jan 2027)'];
 
-  /* Rate card: `weekly` = one week, `both` = the total for both weeks.
+  /* Rate card: one day, three days, one week (5 days) and both weeks (10 days).
+     Five days or more is charged at the lower daily rate. Meals only on the full day.
      Keep pricing.html, index.html, faq.html, register.html and backend/Code.gs in step. */
   var PLANS = {
-    performance: [
-      { value: 'Performance — 5 days a week', weekly: 4500, both: 8700 },
-      { value: 'Performance — 3 days a week', weekly: 2850, both: 5299 }
+    morning: [
+      { value: 'Morning — 1 day', price: 700, days: 1 },
+      { value: 'Morning — 3 days', price: 2100, days: 3 },
+      { value: 'Morning — 5 days', price: 3150, days: 5 },
+      { value: 'Morning — 10 days', price: 6300, days: 10 }
     ],
-    junior: [
-      { value: 'Junior — 3 days a week', weekly: 2100, both: 3999 },
-      { value: 'Junior — 5 days a week', weekly: 3500, both: 6300 }
+    evening: [
+      { value: 'Evening — 1 day', price: 400, days: 1 },
+      { value: 'Evening — 3 days', price: 1200, days: 3 },
+      { value: 'Evening — 5 days', price: 1750, days: 5 },
+      { value: 'Evening — 10 days', price: 3500, days: 10 }
+    ],
+    full: [
+      { value: 'Full day — 1 day', price: 950, days: 1 },
+      { value: 'Full day — 3 days', price: 2850, days: 3 },
+      { value: 'Full day — 5 days', price: 4400, days: 5 },
+      { value: 'Full day — 10 days', price: 8800, days: 10 }
     ]
   };
+  var PERIOD_NAME = { morning: 'Morning', evening: 'Evening', full: 'Full day' };
+  var PERIOD_TIME = { morning: '10:00 am – 1:30 pm', evening: '3:00 pm – 4:30 pm', full: '10:00 am – 4:30 pm' };
   var OPTIONS = [
-    { key: '3', days: '3 days', span: 'one week', att: '3 days a week', weeks: 1 },
-    { key: '5', days: '5 days', span: 'one week', att: '5 days a week', weeks: 1 },
-    { key: '6', days: '6 days', span: 'two weeks', att: '3 days a week', weeks: 2 },
-    { key: '10', days: '10 days', span: 'two weeks', att: '5 days a week', weeks: 2 }
+    { days: 1, label: '1 day', span: 'single session', weeks: 1 },
+    { days: 3, label: '3 days', span: 'any three days', weeks: 1 },
+    { days: 5, label: '5 days', span: 'one week', weeks: 1 },
+    { days: 10, label: '10 days', span: 'both weeks', weeks: 2 }
   ];
-
   var form = document.getElementById('reg-form');
   if (form) {
     var priceOut = document.getElementById('price-out');
@@ -64,31 +76,28 @@
     function currentGroup() {
       var g = form.querySelector('input[name="group"]:checked');
       if (!g) return null;
-      return g.value === 'Performance' ? 'performance' : 'junior';
+      return g.value === 'Full day' ? 'full' : g.value.toLowerCase();
     }
 
-    function optionByKey(k) {
-      for (var i = 0; i < OPTIONS.length; i++) if (OPTIONS[i].key === k) return OPTIONS[i];
+    function optionByDays(days) {
+      for (var i = 0; i < OPTIONS.length; i++) if (OPTIONS[i].days === Number(days)) return OPTIONS[i];
       return null;
     }
 
-    function planFor(group, att) {
-      var list = PLANS[group] || [], suffix = '— ' + att;
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].value.slice(-suffix.length) === suffix) return list[i];
-      }
+    function planFor(group, days) {
+      var list = PLANS[group] || [];
+      for (var i = 0; i < list.length; i++) if (list[i].days === Number(days)) return list[i];
       return null;
     }
 
     function priceFor(group, opt) {
-      var p = planFor(group, opt.att);
-      if (!p) return 0;
-      return opt.weeks === 2 ? p.both : p.weekly;
+      var p = planFor(group, opt.days);
+      return p ? p.price : 0;
     }
 
     function selectedPlan() {
       var r = form.querySelector('input[name="plan"]:checked');
-      return r ? optionByKey(r.value) : null;
+      return r ? optionByDays(r.value) : null;
     }
 
     function buildPlans() {
@@ -98,13 +107,15 @@
       OPTIONS.forEach(function (o) {
         var label = document.createElement('label');
         label.className = 'opt';
-        label.setAttribute('for', 'plan-' + o.key);
+        label.setAttribute('for', 'plan-' + o.days);
         var input = document.createElement('input');
-        input.type = 'radio'; input.name = 'plan'; input.id = 'plan-' + o.key;
-        input.value = o.key; input.required = true;
+        input.type = 'radio'; input.name = 'plan'; input.id = 'plan-' + o.days;
+        input.value = o.days; input.required = true;
         label.appendChild(input);
+        var price = priceFor(group, o);
         label.appendChild(document.createTextNode(
-          o.days + ' · ' + o.span + ' — EGP ' + priceFor(group, o).toLocaleString('en-US')));
+          o.label + ' — EGP ' + price.toLocaleString('en-US') +
+          (o.days >= 5 ? ' (' + Math.round(price / o.days).toLocaleString('en-US') + '/day)' : '')));
         planList.appendChild(label);
       });
       planWrap.hidden = false;
@@ -114,9 +125,9 @@
     function recalc() {
       var group = currentGroup(), opt = selectedPlan();
       if (!group) { if (priceOut) priceOut.textContent = 'Pick a group and a plan'; return null; }
-      if (!opt) { if (priceOut) priceOut.textContent = 'Pick a plan'; return null; }
+      if (!opt) { if (priceOut) priceOut.textContent = 'Pick the days'; return null; }
       var total = priceFor(group, opt);
-      if (priceOut) priceOut.textContent = 'EGP ' + total.toLocaleString('en-US') + ' · ' + opt.days + ', ' + opt.span;
+      if (priceOut) priceOut.textContent = 'EGP ' + total.toLocaleString('en-US') + ' · ' + opt.label + ', ' + opt.span;
       return { total: total, opt: opt };
     }
 
@@ -147,7 +158,7 @@
       var player = get('player'), phone = latinDigits(get('phone'));
       return {
         player: player, phone: phone, group: group,
-        attendance: (group === 'performance' ? 'Performance — ' : 'Junior — ') + (opt ? opt.att : ''),
+        attendance: opt ? PERIOD_NAME[group] + ' — ' + opt.label : '',
         weeks: opt ? WEEKS.slice(0, opt.weeks) : [],
         age: '', level: '', experience: '', parent: player, email: '', medical: '',
         emergency: phone, payment: '',
@@ -163,8 +174,8 @@
     function summary(data, total, opt) {
       return [
         'Player: ' + data.player,
-        'Group: ' + (data.group === 'performance' ? 'Performance (14–25)' : 'Junior (10–14)'),
-        'Plan: ' + (opt ? opt.days + ' · ' + opt.span : data.attendance),
+        'Period: ' + PERIOD_NAME[data.group] + ' (' + PERIOD_TIME[data.group] + ')',
+        'Days: ' + (opt ? opt.label + ' · ' + opt.span : data.attendance),
         'Total: EGP ' + total.toLocaleString('en-US')
       ];
     }
